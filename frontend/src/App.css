@@ -1,0 +1,120 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: sans-serif;
+  background: #0f0f0f;
+  color: #f0f0f0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+header h1 { font-size: 2.5rem; color: #A78BFA; }
+header p  { color: #888; margin-top: 8px; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 600px) {
+  main { grid-template-columns: 1fr; }
+}
+
+/* ── shared card style ── */
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+/* ── MoodForm ── */
+.mood-form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #111;
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.mood-form button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #7C3AED;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.mood-form button:hover { background: #6D28D9; }
+
+/* ── PlaylistResult ── */
+.result h2 { color: #A78BFA; margin-bottom: 6px; }
+.result .vibe { color: #888; margin-bottom: 20px; font-size: 0.95rem; }
+.result ul { list-style: none; }
+.result li {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.result .reset-btn {
+  margin-top: 20px;
+  background: none;
+  border: 1px solid #444;
+  color: #888;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+}
+.result .reset-btn:hover { border-color: #7C3AED; color: #A78BFA; }
+
+/* ── MoodHistory ── */
+.history h3 { color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.history .empty { color: #555; font-size: 0.9rem; }
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 0.9rem;
+}
+.history-item:last-child { border-bottom: none; }
+.history-item .mood-label { color: #A78BFA; text-transform: capitalize; }
+.history-item .time { color: #555; font-size: 0.8rem; }
+
+/* ── Loading / Error ── */
+.loading, .error {
+  padding: 40px 28px;
+  text-align: center;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  color: #888;
+}
+.error p { color: #f87171; margin-bottom: 16px; }
+.error button {
+  background: none;
+  border: 1px solid #444;
+  color: #888;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
